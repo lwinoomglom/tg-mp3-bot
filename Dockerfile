@@ -13,4 +13,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Bot ကို စတင် run ခြင်း
-CMD ["python", "bot.py"]
+CMD ["python3", "bot.py"]
