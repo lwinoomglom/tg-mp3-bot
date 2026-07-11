@@ -1,0 +1,13 @@
+services:
+  - type: worker
+    name: telegram-mp3-bot
+    env: python
+    buildCommand: |
+      pip install -r requirements.txt
+      # Linux အတွက် FFmpeg ကို အလိုအလျောက် ဒေါင်းလုဒ်ဆွဲခြင်း
+      mkdir -p ffmpeg
+      curl -L https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ --strip-components=1 -C ffmpeg
+    startCommand: python bot.py
+    envVars:
+      - key: PATH
+        value: /opt/render/project/src/ffmpeg:$PATH
